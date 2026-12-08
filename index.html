@@ -81,8 +81,8 @@
     <div class="lab-sticky">
       <div class="lab-sticky-inner">
         <div class="lab-image-stack">
-          <img src="https://images.unsplash.com/photo-1716191299980-a6e8827ba10b?auto=format&fit=crop&w=1600&q=80" alt="Industrial robotic arm" class="lab-img active" data-lab-img="1">
-          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80" alt="Circuit board macro" class="lab-img" data-lab-img="2">
+          <img src="assets/shuttle_lift_v81.gif" alt="6-way pallet shuttle SolidWorks motion study" class="lab-img lab-img-contain active" data-lab-img="1">
+          <img src="assets/ims_node_3d.png" alt="Pick-to-light shelf node PCB rev 1.9, 3D render" class="lab-img lab-img-contain" data-lab-img="2">
           <img src="https://images.unsplash.com/photo-1563520240344-52b067aa5f84?auto=format&fit=crop&w=1600&q=80" alt="3D printer" class="lab-img" data-lab-img="3">
         </div>
         <div class="lab-progress">
@@ -96,33 +96,44 @@
     <div class="lab-panels">
       <article class="lab-panel" data-lab-panel="1">
         <span class="lab-num">01 / 03</span>
-        <span class="lab-tag">Autonomous Mobile Robot · Final Year Project</span>
+        <span class="lab-tag">6-Way Pallet Shuttle · Final Year Project</span>
         <h3>The Warehouse Learns to Walk</h3>
-        <p>A 250 kg-capacity, 6-way shuttle AMR built to move inventory the way the best
-        automated warehouses in the world already do — studied from systems like Zikoo Robotics
-        and Mecalux, then reverse-engineered and rebuilt from first principles for our own floor.
-        It also happens to be my Final Year Project, which means the stakes are real on two
-        scorecards at once.</p>
+        <p>A rail-guided shuttle that drives in X and Y, lifts a 100 kg pallet and delivers it to
+        any cell in the rack — no aisles, no forklifts. Studied from Zikoo Robotics and Mecalux
+        systems, then designed from first principles and proven in SolidWorks before a single part
+        is cut. Watch it travel from cell (1,1) to (3,3):</p>
+        <div class="lab-media">
+          <video class="wide" src="assets/shuttle_grid3x3.mp4" poster="assets/shuttle_grid3x3_cover.png" autoplay muted loop playsinline controls preload="metadata"></video>
+          <img src="assets/shuttle_motion.gif" alt="Shuttle motion study: wheels, carriages and lift" loading="lazy">
+          <img src="assets/shuttle_lift_v81.gif" alt="Belt-driven pallet lift, rev 8.1" loading="lazy">
+        </div>
         <ul class="lab-facts">
-          <li>Team Lead — electronics, embedded control, navigation, debugging</li>
-          <li>Reports directly to the CEO for fund approvals &amp; sourcing</li>
-          <li>Status: active build</li>
+          <li>Motion studies, zero interference in every rack scene, FEA safety factor 4.0 on the lift bracket</li>
+          <li>Caught a lead-screw fatigue failure in simulation and fixed it: 708 → 64 MPa, 24 fewer parts</li>
+          <li>Tipping study matched hand calcs within 3 % · STM32 + 6 BLDC drives on RS-485 · ESP32-S3 gateway</li>
+          <li>Team Lead · reports to the CEO · status: design complete, build next</li>
         </ul>
         <a href="https://github.com/mubeenhassanmeer/amr-warehouse-robot" target="_blank" rel="noopener" class="lab-link">View on GitHub →</a>
       </article>
 
       <article class="lab-panel" data-lab-panel="2">
         <span class="lab-num">02 / 03</span>
-        <span class="lab-tag">Reverse-Engineered Inventory Automation</span>
+        <span class="lab-tag">Pick-to-Light Inventory System</span>
         <h3>Breaking It Down to Build It Better</h3>
-        <p>An imported inventory system from Monolith arrived as a sealed black box. It's leaving
-        as an STM32-powered, RS485-networked, RFID-secured system I designed after months of
-        teardown, direct supplier negotiation in China, and a full architecture redesign — now deep
-        in PCB layout.</p>
+        <p>An imported Monolith system arrived as a sealed black box. It leaves as my own design:
+        30 STM32 shelf nodes per cluster on a 12 V RS-485 Modbus bus — each with a scale, a screen
+        and a lit pick button, commissioned with a single press — plus a protected gateway to the
+        control room. Every board was simulated before it was ordered.</p>
+        <div class="lab-media">
+          <img src="assets/ims_node_3d.png" alt="Shelf node PCB rev 1.9, 3D render" loading="lazy">
+          <img src="assets/ims_gateway_3d.png" alt="Cluster gateway PCB G1.1, 3D render" loading="lazy">
+          <img src="assets/ims_node_top.png" alt="Shelf node PCB top view" loading="lazy">
+          <img src="assets/ims_sim_bus.png" alt="Simulation: node voltage along a 30-node bus, 12 V vs 5 V" loading="lazy">
+        </div>
         <ul class="lab-facts">
-          <li>Sourced sample units, ran teardown &amp; produced the reverse-engineering plan</li>
-          <li>Negotiated with Chinese suppliers, secured the PI, coordinated import</li>
-          <li>Status: PCB design phase</li>
+          <li>Node PCB rev 1.9 + gateway G1.1 in KiCad · DRC/ERC clean · ready for fabrication</li>
+          <li>ngspice/LTspice: 12 V bus chosen over 5 V, RS-485 fail-safe bias, eFuse short-circuit protection</li>
+          <li>Teardown, supplier sourcing in China, PI, import &amp; CEO fund approvals</li>
         </ul>
         <a href="https://github.com/mubeenhassanmeer/inventory-automation-reverse-engineered" target="_blank" rel="noopener" class="lab-link">View on GitHub →</a>
       </article>
@@ -149,9 +160,38 @@
 <section class="garage" id="garage">
   <div class="container">
     <p class="eyebrow reveal">BEFORE THE FUNDING, THERE WAS THE WORKBENCH</p>
-    <h2 class="section-title reveal">Every engineer has an origin story.<br>Here's mine in five machines.</h2>
+    <h2 class="section-title reveal">Every engineer has an origin story.<br>Here's mine in nine machines.</h2>
 
     <div class="garage-grid">
+      <a class="garage-card reveal" href="https://github.com/mubeenhassanmeer/walle-robot-design-study" target="_blank" rel="noopener">
+        <span class="garage-icon">🤖</span>
+        <h3>WALL-E · Ongoing</h3>
+        <p>A Wi-Fi controlled WALL-E, built in simulation first: 17-joint SolidWorks motion study,
+        clash and tipping checks, KiCad wiring, LTspice power sims, ESP32 firmware and a tested
+        Python control server. Hardware build in progress.</p>
+        <span class="garage-more">View repo →</span>
+      </a>
+      <a class="garage-card reveal" href="https://github.com/mubeenhassanmeer/microduck-motion-study" target="_blank" rel="noopener">
+        <span class="garage-icon">🦆</span>
+        <h3>MicroDuck · Simulated</h3>
+        <p>A walking robot studied end to end — everything but the hardware build. 13 joints driven
+        in SolidWorks, scripted pose checks (38/38), control-timing and cost study.</p>
+        <span class="garage-more">View repo →</span>
+      </a>
+      <a class="garage-card reveal" href="https://github.com/mubeenhassanmeer/perimeter-laser-security-system" target="_blank" rel="noopener">
+        <span class="garage-icon">🛡️</span>
+        <h3>Laser Perimeter Security · In progress</h3>
+        <p>Coded optical beams that tell an intruder from sunlight or a cut wire. ESP32-S3 hub,
+        RISC-V beam nodes, siren, app, SMS and call alerts — at hobby-kit cost.</p>
+        <span class="garage-more">View repo →</span>
+      </a>
+      <a class="garage-card reveal" href="https://github.com/mubeenhassanmeer/dual-network-tracker-tag" target="_blank" rel="noopener">
+        <span class="garage-icon">📍</span>
+        <h3>Dual-Network Tracker Tag · In progress</h3>
+        <p>An AirTag-style tag for iPhone and Android: one coin cell, a year of battery, located by
+        the phones around it. Built for a market that is 91 % Android.</p>
+        <span class="garage-more">View repo →</span>
+      </a>
       <a class="garage-card reveal" href="https://github.com/mubeenhassanmeer/lower-limb-exoskeleton" target="_blank" rel="noopener">
         <span class="garage-icon">🦿</span>
         <h3>Lower Limb Exoskeleton</h3>

@@ -219,6 +219,10 @@ img { max-width: 100%; display: block; }
 .lab-facts { list-style: none; margin-bottom: 24px; }
 .lab-facts li { position: relative; padding-left: 22px; color: var(--ink-dim); font-size: 0.94rem; margin-bottom: 8px; }
 .lab-facts li::before { content: '→'; position: absolute; left: 0; color: var(--accent-2); }
+.lab-img-contain { object-fit: contain; background: #eef1f5; }
+.lab-media { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 22px; }
+.lab-media img, .lab-media video { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--line); background: #eef1f5; }
+.lab-media .wide { grid-column: 1 / -1; }
 .lab-link { color: var(--accent); font-weight: 600; font-size: 0.92rem; border-bottom: 1px solid transparent; transition: border-color 0.2s; }
 .lab-link:hover { border-color: var(--accent); }
 
