@@ -56,7 +56,7 @@ const labObserver = new IntersectionObserver((entries) => {
       labDots.forEach(dot => dot.classList.toggle('active', dot.getAttribute('data-lab-dot') === idx));
     }
   });
-}, { threshold: 0.5, rootMargin: '-20% 0px -20% 0px' });
+}, { threshold: 0, rootMargin: '-45% 0px -45% 0px' });
 labPanels.forEach(p => labObserver.observe(p));
 
 // ===== Animated counters =====
@@ -146,3 +146,15 @@ window.addEventListener('scroll', () => {
   init();
   requestAnimationFrame(step);
 })();
+
+// ===== Films: load and play only while on screen =====
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!reduceMotion) {
+  const filmObserver = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (isIntersecting) target.play().catch(() => {});
+      else target.pause();
+    });
+  }, { threshold: 0.35 });
+  document.querySelectorAll('video[data-autoplay]').forEach(v => filmObserver.observe(v));
+}

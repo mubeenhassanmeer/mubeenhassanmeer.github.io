@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Muhammad Mubeen Hassan — Robotics &amp; AI Engineer</title>
-<meta name="description" content="Robotics & AI engineer building autonomous machines, reverse-engineering industrial systems, and leading funded R&D teams.">
+<meta name="description" content="Robotics engineer building a 6-way warehouse shuttle and its MuJoCo digital twin, reverse-engineering industrial systems, and leading funded R&amp;D teams.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Fraunces:ital,wght@0,500;1,500;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261226">
 </head>
 <body>
 
@@ -21,7 +21,9 @@
     <span></span><span></span><span></span>
   </button>
   <div class="nav-links" id="navLinks">
+    <a href="#twin" data-nav>Digital Twin</a>
     <a href="#lab" data-nav>The Lab</a>
+    <a href="#studies" data-nav>Simulations</a>
     <a href="#garage" data-nav>Built By Hand</a>
     <a href="#command" data-nav>Leadership</a>
     <a href="#teaching" data-nav>Teaching</a>
@@ -44,7 +46,7 @@
     </h1>
     <p class="hero-sub reveal">Muhammad Mubeen Hassan — turning warehouses, waste bins, and reverse-engineered black boxes into working systems. One funded prototype at a time.</p>
     <div class="hero-cta reveal">
-      <a href="#lab" class="btn btn-primary">See the work</a>
+      <a href="#twin" class="btn btn-primary">See the work</a>
       <a href="#contact" class="btn btn-ghost">Get in touch</a>
     </div>
   </div>
@@ -70,6 +72,60 @@
   </div>
 </section>
 
+<!-- ============ DIGITAL TWIN ============ -->
+<section class="twin" id="twin">
+  <div class="container">
+    <p class="eyebrow reveal">NEW · DECEMBER 2026 · DIGITAL TWIN, SIMULATION ONLY</p>
+    <h2 class="section-title reveal">The shuttle already drives.<br>Just not on a real floor yet.</h2>
+    <p class="reveal twin-lead">
+      This is my final-year project, a warehouse shuttle, running as a digital twin. The real
+      controller program is compiled for its STM32 processor and runs inside the simulation. It
+      reads simulated sensors, talks to simulated motor drivers over a simulated RS-485 bus, and
+      moves a MuJoCo physics model of the shuttle, its rack and the pallets.
+    </p>
+
+    <video class="twin-video" src="assets/twin_inside.mp4" poster="assets/twin_inside_cover.jpg" muted loop playsinline controls preload="none" data-autoplay aria-label="Inside the simulated shuttle while it picks up a pallet, with live electrical values"></video>
+    <p class="twin-caption">Driving sideways, changing axis, driving forward, lifting a 100 kg load. The table shows live values from the simulated circuit.</p>
+
+    <div class="stats-row twin-stats">
+      <div class="stat reveal"><span class="stat-num" data-count="1902">1902</span><span class="stat-label">SolidWorks components in the moving body</span></div>
+      <div class="stat reveal"><span class="stat-num" data-count="343">343</span><span class="stat-label">Wires, each with its own current and voltage drop</span></div>
+      <div class="stat reveal"><span class="stat-num" data-count="45" data-suffix="/45">45/45</span><span class="stat-label">System tests passed</span></div>
+      <div class="stat reveal"><span class="stat-num" data-count="26">26</span><span class="stat-label">Faults injected, one after another</span></div>
+    </div>
+
+    <div class="twin-grid">
+      <figure class="reveal">
+        <img src="assets/twin_electrical.jpg" alt="Twin window with the electrical tab open: every component with volts, amps and watts" loading="lazy" width="1300" height="790">
+        <figcaption>Volts, amps and watts of all 116 electrical components, solved from the whole circuit.</figcaption>
+      </figure>
+      <figure class="reveal">
+        <img src="assets/twin_broken_wire.jpg" alt="Twin window showing one emergency-stop wire cut while the shuttle drives" loading="lazy" width="1300" height="790">
+        <figcaption>One wire of the emergency-stop chain is cut while driving. Motor power is off after one second.</figcaption>
+      </figure>
+      <figure class="reveal">
+        <img src="assets/twin_exploded.jpg" alt="Exploded view of the shuttle with its parts labelled" loading="lazy" width="1300" height="937">
+        <figcaption>Taken apart: platform, lift drive, electrics, frame, wheel units and carriages.</figcaption>
+      </figure>
+    </div>
+
+    <div class="twin-honest reveal">
+      <h3>What it taught me before I cut any metal</h3>
+      <ul class="lab-facts">
+        <li>Three of the 26 faults go unnoticed by my controller. Two are a sheared drive coupling, where the second motor quietly finishes the job. The third is a dead cell sensor.</li>
+        <li>With one emergency-stop channel broken, the shuttle rolls 0.47 m before it stops, instead of 0.03 m. The controller has to watch both channels.</li>
+        <li>Stops are up to 0.75 mm off in the test moves. The ±0.5 mm target is not met on every stop yet.</li>
+        <li>Nothing has been built yet, so none of these numbers is a hardware measurement. Some inputs are estimates and are marked as such in the window.</li>
+      </ul>
+      <p class="twin-links">
+        <a href="https://github.com/mubeenhassanmeer/amr-warehouse-robot/tree/master/v3" target="_blank" rel="noopener" class="lab-link">Open the digital twin on GitHub →</a>
+        <a href="https://github.com/mubeenhassanmeer/amr-warehouse-robot/blob/master/v3/media/faults.mp4" target="_blank" rel="noopener" class="lab-link">Film: all 26 faults →</a>
+        <a href="https://github.com/mubeenhassanmeer/amr-warehouse-robot/blob/master/v3/media/controls.mp4" target="_blank" rel="noopener" class="lab-link">Film: all controls →</a>
+      </p>
+    </div>
+  </div>
+</section>
+
 <!-- ============ THE LAB — SCROLLYTELLING ============ -->
 <section class="lab" id="lab">
   <div class="container">
@@ -81,7 +137,7 @@
     <div class="lab-sticky">
       <div class="lab-sticky-inner">
         <div class="lab-image-stack">
-          <img src="assets/shuttle_lift_v81.gif" alt="6-way pallet shuttle SolidWorks motion study" class="lab-img lab-img-contain active" data-lab-img="1">
+          <img src="assets/twin_cover.jpg" alt="The 6-way pallet shuttle in its rack, platform removed" class="lab-img active" data-lab-img="1">
           <img src="assets/ims_node_3d.png" alt="Pick-to-light shelf node PCB rev 1.9, 3D render" class="lab-img lab-img-contain" data-lab-img="2">
           <img src="https://images.unsplash.com/photo-1563520240344-52b067aa5f84?auto=format&fit=crop&w=1600&q=80" alt="3D printer" class="lab-img" data-lab-img="3">
         </div>
@@ -103,15 +159,15 @@
         systems, then designed from first principles and proven in SolidWorks before a single part
         is cut. Watch it travel from cell (1,1) to (3,3):</p>
         <div class="lab-media">
-          <video class="wide" src="assets/shuttle_grid3x3.mp4" poster="assets/shuttle_grid3x3_cover.png" autoplay muted loop playsinline controls preload="metadata"></video>
-          <img src="assets/shuttle_motion.gif" alt="Shuttle motion study: wheels, carriages and lift" loading="lazy">
-          <img src="assets/shuttle_lift_v81.gif" alt="Belt-driven pallet lift, rev 8.1" loading="lazy">
+          <video class="wide" src="assets/shuttle_grid3x3.mp4" poster="assets/shuttle_grid3x3_cover.png" muted loop playsinline controls preload="none" data-autoplay></video>
+          <video class="wide" src="assets/shuttle_rev10_belt.mp4" poster="assets/shuttle_rev10_cover.jpg" muted loop playsinline controls preload="none" aria-label="Motion study of the belt-lift shuttle, design rev 10"></video>
         </div>
         <ul class="lab-facts">
-          <li>Motion studies, zero interference in every rack scene, FEA safety factor 4.0 on the lift bracket</li>
+          <li>Design rev 10: two complete shuttles, one lifting with gears and one with belts, modelled down to every screw and wire</li>
+          <li>FEA safety factor 4.0 on the lift bracket</li>
           <li>Caught a lead-screw fatigue failure in simulation and fixed it: 708 → 64 MPa, 24 fewer parts</li>
           <li>Tipping study matched hand calcs within 3 % · STM32 + 6 BLDC drives on RS-485 · ESP32-S3 gateway</li>
-          <li>Team Lead · reports to the CEO · status: design complete, build next</li>
+          <li>Team Lead · reports to the CEO · status: design, simulation and <a href="#twin" class="inline-link">digital twin</a> complete, build next</li>
         </ul>
         <a href="https://github.com/mubeenhassanmeer/amr-warehouse-robot" target="_blank" rel="noopener" class="lab-link">View on GitHub →</a>
       </article>
@@ -133,6 +189,7 @@
         <ul class="lab-facts">
           <li>Node PCB rev 1.9 + gateway G1.1 in KiCad · DRC/ERC clean · ready for fabrication</li>
           <li>ngspice/LTspice: 12 V bus chosen over 5 V, RS-485 fail-safe bias, eFuse short-circuit protection</li>
+          <li>First 30 weighing units in use in a company store room</li>
           <li>Teardown, supplier sourcing in China, PI, import &amp; CEO fund approvals</li>
         </ul>
         <a href="https://github.com/mubeenhassanmeer/inventory-automation-reverse-engineered" target="_blank" rel="noopener" class="lab-link">View on GitHub →</a>
@@ -152,6 +209,62 @@
         </ul>
         <a href="https://github.com/mubeenhassanmeer/3d-printer-build" target="_blank" rel="noopener" class="lab-link">View on GitHub →</a>
       </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SIMULATION STUDIES ============ -->
+<section class="studies" id="studies">
+  <div class="container">
+    <p class="eyebrow reveal">SIMULATION STUDIES · CODE AND RAW RESULTS ARE PUBLIC</p>
+    <h2 class="section-title reveal">Questions I can answer<br>before the hardware exists.</h2>
+
+    <div class="studies-grid">
+      <a class="study-card reveal" href="https://github.com/mubeenhassanmeer/safe-rl-shuttle" target="_blank" rel="noopener">
+        <img class="on-white" src="assets/sim_safe_rl.jpg" alt="Bar chart of wheel slip per controller in the MuJoCo test" loading="lazy">
+        <div class="study-text">
+          <span class="lab-tag">Safe learning · Control</span>
+          <h3>A safety filter for a learned driver</h3>
+          <p>How do you brake a loaded shuttle when you don't know how slippery the rail is? In 63
+          MuJoCo runs a standard predictive controller slipped in 38 % and a learned policy in
+          22 %. With my safety filter behind it, the learned policy never slipped. Most of the gain
+          comes from the filter, not from the learning.</p>
+          <span class="garage-more">View repo →</span>
+        </div>
+      </a>
+      <a class="study-card reveal" href="https://github.com/mubeenhassanmeer/arm-imitation-learning" target="_blank" rel="noopener">
+        <img src="assets/sim_arm.jpg" alt="Simulated 6-DoF arm moving a cube past a wall" loading="lazy">
+        <div class="study-text">
+          <span class="lab-tag">Imitation learning · Planning</span>
+          <h3>Teaching an arm to reach over a wall</h3>
+          <p>A simulated 6-DoF arm. A straight-line expert solves 37 % of the obstacle scenes, my
+          RRT-Connect planner solves all 100. A small network trained on 400 planner
+          demonstrations reaches 79 %, so it is good, but not yet as good as its teacher.</p>
+          <span class="garage-more">View repo →</span>
+        </div>
+      </a>
+      <a class="study-card reveal" href="https://github.com/mubeenhassanmeer/shuttle-sim-study" target="_blank" rel="noopener">
+        <img src="assets/sim_shuttle.jpg" alt="Simple MuJoCo model of the shuttle carrying a pallet" loading="lazy">
+        <div class="study-text">
+          <span class="lab-tag">MuJoCo · Verification</span>
+          <h3>Will it tip, slip or miss?</h3>
+          <p>A shuttle model checked against hand-derived equations: tipping agrees within 2.5 %
+          over 63 cases. The answer was slip. Traction limits the braking long before the load
+          tips over.</p>
+          <span class="garage-more">View repo →</span>
+        </div>
+      </a>
+      <a class="study-card reveal" href="https://github.com/mubeenhassanmeer/sixdof-leader-follower-robot-arm" target="_blank" rel="noopener">
+        <img src="assets/sim_sixdof.jpg" alt="Leader and follower robot arms in a SolidWorks motion study" loading="lazy">
+        <div class="study-text">
+          <span class="lab-tag">SolidWorks · KiCad</span>
+          <h3>Leader and follower arms</h3>
+          <p>Move the blue arm by hand and the orange one copies it. A 12-motor SolidWorks motion
+          study, plus an ESP32-S3 servo-bus controller board in KiCad that passes its design
+          checks. Designed and simulated, not built.</p>
+          <span class="garage-more">View repo →</span>
+        </div>
+      </a>
     </div>
   </div>
 </section>
@@ -196,7 +309,7 @@
         <span class="garage-icon">🦿</span>
         <h3>Lower Limb Exoskeleton</h3>
         <p>Gait analysis turned into motor commands. Arduino Mega, stepper motors on TB6600
-        drivers, and a senior's Final Year Project riding entirely on my wiring.</p>
+        drivers. I helped a senior final-year team with the electrical work and motor-control code.</p>
         <span class="garage-more">View repo →</span>
       </a>
       <a class="garage-card reveal" href="https://github.com/mubeenhassanmeer/warehouse-automation-prototype" target="_blank" rel="noopener">
@@ -245,7 +358,7 @@
     <p class="eyebrow reveal">IEEE UCP STUDENT BRANCH</p>
     <h2 class="section-title reveal">Turns out leading robots<br>and leading people rhyme.</h2>
     <p class="reveal command-body">
-      Vice President of IEEE UCP. Former General Secretary. Co-Director of Techathon 2.0 — eleven
+      Former Vice President and General Secretary of IEEE UCP. Co-Director of Techathon 2.0 — eleven
       competitions, three days, one very long closing ceremony. Somewhere in between, I also
       became SkyPower&rsquo;s go-to for &ldquo;can you fix it&rdquo; and UCP&rsquo;s go-to for &ldquo;can you teach it.&rdquo;
     </p>
@@ -307,8 +420,9 @@
       <div class="toolkit-cat reveal">
         <h4>Robotics &amp; Hardware</h4>
         <div class="pills">
-          <span>Arduino</span><span>ESP32 / ESP32-S3</span><span>STM32</span><span>Raspberry Pi</span>
-          <span>Electronics &amp; Circuit Design</span><span>Webots</span><span>TinkerCAD</span>
+          <span>STM32</span><span>ESP32 / ESP32-S3</span><span>Arduino</span><span>Raspberry Pi</span>
+          <span>FreeRTOS</span><span>RS-485</span><span>CAN</span><span>MQTT</span>
+          <span>KiCad</span><span>Altium Designer</span><span>SolidWorks</span><span>Fusion 360</span>
         </div>
       </div>
       <div class="toolkit-cat reveal">
@@ -318,9 +432,10 @@
         </div>
       </div>
       <div class="toolkit-cat reveal">
-        <h4>AI &amp; Systems</h4>
+        <h4>Simulation, Control &amp; AI</h4>
         <div class="pills">
-          <span>Agentic AI</span><span>ML Model Integration</span><span>Vision-Based Classification</span>
+          <span>MuJoCo</span><span>ROS / ROS 2</span><span>Gazebo</span><span>CoppeliaSim</span><span>Webots</span>
+          <span>Python</span><span>C / C++</span><span>PyTorch</span><span>OpenCV</span><span>MATLAB</span><span>LTspice / ngspice</span><span>Agentic AI</span>
         </div>
       </div>
       <div class="toolkit-cat reveal">
@@ -348,7 +463,7 @@
       <div class="tl-item reveal">
         <span class="tl-year">2023 — 2027</span>
         <h4>BS Robotics &amp; Intelligent Systems</h4>
-        <p>University of Central Punjab (UCP) — Semester 6.</p>
+        <p>University of Central Punjab (UCP) — final year, graduating July 2027. CGPA 3.92/4.00, rank 2 of 32.</p>
       </div>
       <div class="tl-item reveal">
         <span class="tl-year">2021 — 2023</span>
@@ -363,8 +478,9 @@
     </div>
 
     <div class="achievements reveal">
-      <div class="ach">🏆 Emerging Star of the Year — IEEE Lahore Section, 2026</div>
+      <div class="ach">🏆 Emerging Star of the Year — IEEE Lahore Section, 2025</div>
       <div class="ach">🎓 Fully Funded Merit Scholarship — UCP, 2023–2027</div>
+      <div class="ach">📄 Review paper on saffron fraud, blockchain and computer vision — second author, submitted to <em>Discover Artificial Intelligence</em>, December 2026 (not yet accepted)</div>
       <div class="ach">🎓 Nishat College Fully Funded Scholarship</div>
       <div class="ach">🎓 Punjab Educational Endowment Fund (PEEF) Scholarship — 2018</div>
     </div>
@@ -414,6 +530,6 @@
   <p class="footer-credit">Photos via Unsplash — used under the Unsplash License.</p>
 </footer>
 
-<script src="script.js"></script>
+<script src="script.js?v=20261226"></script>
 </body>
 </html>
