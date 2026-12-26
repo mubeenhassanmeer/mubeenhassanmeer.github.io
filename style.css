@@ -323,6 +323,26 @@ img { max-width: 100%; display: block; }
   font-family: var(--font-head); font-size: 1.05rem;
 }
 
+/* ===== Certificates ===== */
+.certs { padding: 40px 0 60px; }
+.certs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: start; }
+.cert-card { background: var(--bg-1); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.cert-card img { width: 100%; height: auto; }
+.cert-text { padding: 20px 22px 22px; }
+.cert-main { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+.cert-main .cert-text { padding: 26px 34px; }
+.cert-main h3 { font-size: 1.35rem; }
+.cert-text h3 { font-family: var(--font-head); font-size: 1.05rem; line-height: 1.35; margin-bottom: 6px; }
+.cert-text p { color: var(--ink-dim); font-size: 0.88rem; margin-bottom: 14px; }
+.cert-text summary { cursor: pointer; color: var(--accent); font-size: 0.86rem; font-weight: 600; }
+.cert-text ul { list-style: none; margin-top: 12px; }
+.cert-text li { font-size: 0.88rem; color: var(--ink-dim); padding: 7px 0; border-top: 1px solid var(--line); }
+.cert-text a:hover, .certs-list a:hover span { color: var(--accent); }
+.certs-sub { font-family: var(--font-head); font-size: 1.2rem; margin: 52px 0 18px; }
+.certs-list { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 40px; }
+.certs-list a { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 14px 0; border-top: 1px solid var(--line); font-size: 0.94rem; }
+.certs-list small { color: var(--ink-dim); font-size: 0.82rem; text-align: right; flex-shrink: 0; max-width: 45%; }
+
 /* ===== Timeline ===== */
 .timeline-section { padding: 100px 0 130px; }
 .timeline { border-left: 1px solid var(--line); padding-left: 36px; display: flex; flex-direction: column; gap: 40px; margin-bottom: 60px; }
@@ -403,6 +423,8 @@ img { max-width: 100%; display: block; }
   .lab-panel { opacity: 1; }
   .garage-grid { grid-template-columns: repeat(2, 1fr); }
   .twin-grid { grid-template-columns: 1fr; }
+  .certs-grid { grid-template-columns: repeat(2, 1fr); }
+  .certs-list { grid-template-columns: 1fr; }
   .teaching-grid { grid-template-columns: 1fr; }
   .teaching-media { position: relative; top: 0; order: -1; }
   .toolkit-grid { grid-template-columns: 1fr; }
@@ -411,7 +433,7 @@ img { max-width: 100%; display: block; }
   .contact-links { grid-template-columns: repeat(2, 1fr); }
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 1140px) {
   .nav-links {
     position: fixed; top: 0; right: 0; height: 100vh; width: 240px;
     background: var(--bg-1); flex-direction: column; justify-content: center; align-items: flex-start;
@@ -425,6 +447,9 @@ img { max-width: 100%; display: block; }
 @media (max-width: 640px) {
   .garage-grid { grid-template-columns: 1fr; }
   .studies-grid { grid-template-columns: 1fr; }
+  .certs-grid { grid-template-columns: 1fr; }
+  .cert-main { grid-template-columns: 1fr; }
+  .cert-main .cert-text { padding: 20px 22px 22px; }
   .twin-honest { padding: 26px 22px; }
   .contact-links { grid-template-columns: 1fr; }
   .hero-content { padding-top: 110px; }
